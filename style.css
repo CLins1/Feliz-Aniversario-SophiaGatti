@@ -1,0 +1,895 @@
+:root {
+    /* Base: Preto, Verde-Esmeralda Vivo e Creme Aconchegante */
+    --black: #101412;
+    --black-soft: #222925;
+
+    /* Fundos suaves que não cansam a vista */
+    --bg-canvas: #e2dfd5;
+    --page-paper: #f4f1e8;
+    --card-surface: #eae6da;
+
+    /* Verdes esmeralda vivos e equilibrados */
+    --green-deep: #072919;
+    --green-dark: #0c472c;
+    --green-main: #157a4c;
+    --green-vibrant: #1e965f;
+    --green-soft: #dcf0e6;
+    --green-border: #9bc9b3;
+
+    /* Toque pontual de laranja apenas onde precisa */
+    --orange-accent: #e06324;
+    --orange-hover: #bf4e15;
+    --orange-soft: #f8e5da;
+    --orange-border: #ebb99f;
+
+    --text-muted: #49544e;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--black);
+    line-height: 1.65;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    background-image:
+        radial-gradient(rgba(21, 122, 76, 0.13) 1.3px, transparent 1.3px),
+        radial-gradient(rgba(16, 20, 18, 0.06) 1.3px, var(--bg-canvas) 1.3px);
+    background-size: 36px 36px;
+    background-position: 0 0, 18px 18px;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Lora', serif;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- CHARADAS E CONFIRMAÇÃO --- */
+.intro-overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(145deg, var(--black), var(--green-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.intro-card {
+    background: var(--page-paper);
+    padding: 36px 28px;
+    border-radius: 20px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    border: 1.5px solid var(--black);
+    border-top: 5px solid var(--green-main);
+}
+
+.badge {
+    display: inline-block;
+    background: var(--green-soft);
+    color: var(--green-dark);
+    border: 1px solid var(--green-border);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.intro-card h1,
+.intro-card h2 {
+    font-size: 27px;
+    color: var(--black);
+    margin-bottom: 10px;
+}
+
+.intro-card p {
+    color: var(--text-muted);
+    margin-bottom: 18px;
+    font-size: 15px;
+}
+
+.riddle-question {
+    background: var(--card-surface);
+    border: 1px solid var(--green-border);
+    border-radius: 14px;
+    padding: 16px;
+    color: var(--black) !important;
+    font-weight: 500;
+}
+
+.hint-btn {
+    background: none;
+    border: none;
+    color: var(--green-main);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+
+.hint-box {
+    background: var(--orange-soft);
+    color: var(--orange-hover) !important;
+    border: 1px solid var(--orange-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+}
+
+.riddle-input-row {
+    display: flex;
+    gap: 8px;
+}
+
+.riddle-input-row input {
+    flex: 1;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--green-border);
+    background: var(--page-paper);
+    color: var(--black);
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.riddle-input-row input:focus {
+    outline: none;
+    border-color: var(--green-main);
+}
+
+.riddle-feedback {
+    min-height: 22px;
+    margin-top: 10px !important;
+    margin-bottom: 0 !important;
+    color: var(--orange-accent) !important;
+    font-weight: 600;
+    font-size: 14px !important;
+}
+
+.confirm-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-primary {
+    background-color: var(--green-main);
+    color: var(--page-paper);
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 15px;
+    border: 1.5px solid var(--green-dark);
+    padding: 12px 22px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--green-vibrant);
+    border-color: var(--green-dark);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: var(--card-surface);
+    color: var(--black);
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 15px;
+    border: 1.5px solid var(--black-soft);
+    padding: 11px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s, border-color 0.2s;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--green-soft);
+    border-color: var(--green-main);
+    transform: translateY(-1px);
+}
+
+.btn-secondary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* --- ESTRUTURA DO LIVRO --- */
+.book-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* PARTE DE CIMA */
+.hero {
+    background: linear-gradient(160deg, var(--black) 0%, var(--green-deep) 55%, var(--green-dark) 100%);
+    color: var(--page-paper);
+    text-align: center;
+    padding: 36px 20px 30px;
+    position: relative;
+    border-bottom: 4px solid var(--green-vibrant);
+}
+
+.music-control {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(244, 241, 232, 0.1);
+    color: var(--page-paper);
+    border: 1px solid rgba(155, 201, 179, 0.45);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.music-control:hover {
+    background: var(--green-main);
+    border-color: var(--green-border);
+}
+
+.hero-avatar {
+    width: 170px;
+    height: 170px;
+    margin: 12px auto 14px;
+    border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(135deg, var(--green-vibrant), var(--orange-accent));
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.hero-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+    border: 2.5px solid var(--black);
+    display: block;
+}
+
+.hero h1 {
+    font-size: 34px;
+    color: var(--page-paper);
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    max-width: 620px;
+    margin: 0 auto;
+    color: #cfe3d8;
+    font-size: 15px;
+}
+
+/* MIOLO DO LIVRO */
+.book-main {
+    flex: 1;
+    max-width: 980px;
+    width: 100%;
+    margin: 26px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* --- SLIDER DE FOTOS EM CIMA DO JORNAL --- */
+.top-slider-section {
+    background: var(--page-paper);
+    border: 2px solid var(--black);
+    border-radius: 16px;
+    padding: 14px 16px 16px;
+    box-shadow: 0 12px 26px rgba(16, 20, 18, 0.12);
+}
+
+.slider-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.slider-badge {
+    margin-bottom: 0;
+    margin-right: 8px;
+}
+
+.slider-counter {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.slider-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.slider-mini-btn {
+    background: var(--card-surface);
+    color: var(--black);
+    border: 1px solid var(--green-border);
+    border-radius: 16px;
+    padding: 4px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.slider-mini-btn:hover {
+    background: var(--green-soft);
+    border-color: var(--green-main);
+}
+
+.slider-mini-btn.active {
+    background: var(--green-main);
+    color: var(--page-paper);
+    border-color: var(--green-dark);
+}
+
+.slider-shell {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.slider-track {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding: 4px 2px;
+    width: 100%;
+}
+
+.slider-track::-webkit-scrollbar {
+    display: none;
+}
+
+.slider-item {
+    flex: 0 0 148px;
+    height: 148px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid var(--black-soft);
+    background: var(--card-surface);
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.slider-item:hover {
+    transform: translateY(-3px) scale(1.03);
+    border-color: var(--green-vibrant);
+    box-shadow: 0 8px 18px rgba(12, 71, 44, 0.24);
+}
+
+.slider-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.slider-num {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    background: rgba(16, 20, 18, 0.72);
+    color: var(--page-paper);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+}
+
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid var(--black);
+    background: var(--green-main);
+    color: var(--page-paper);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    z-index: 4;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.slider-arrow:hover {
+    background: var(--orange-accent);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.slider-prev {
+    left: -10px;
+}
+
+.slider-next {
+    right: -10px;
+}
+
+/* --- QUADRO DO LIVRO --- */
+.book-frame {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    border-radius: 10px 20px 20px 10px;
+    overflow: hidden;
+    border: 2px solid var(--black);
+    box-shadow: 0 18px 36px rgba(16, 20, 18, 0.16);
+}
+
+.book-spine {
+    background: linear-gradient(180deg, var(--green-main), var(--black));
+    border-right: 2px solid var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 4px;
+}
+
+.book-spine span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--page-paper);
+}
+
+.book-page {
+    background:
+        linear-gradient(90deg, rgba(16, 20, 18, 0.06) 0%, transparent 24px),
+        var(--page-paper);
+    padding: 30px 28px;
+}
+
+.page-anim {
+    animation: pageSlide 0.25s ease;
+}
+
+@keyframes pageSlide {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-header {
+    margin-bottom: 22px;
+    border-bottom: 1.5px solid var(--green-border);
+    padding-bottom: 14px;
+}
+
+.page-header h2 {
+    font-size: 28px;
+    color: var(--black);
+    margin-bottom: 4px;
+}
+
+.page-desc {
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+/* ESTILO JORNAL (PÁGINAS 1 E 2) */
+.newspaper-sheet {
+    background: var(--card-surface);
+    border: 1.5px solid var(--black-soft);
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.newspaper-bar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--green-dark);
+    border-top: 2px solid var(--black);
+    border-bottom: 2px solid var(--green-main);
+    padding: 8px 0;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.newspaper-layout {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.newspaper-story h3 {
+    font-size: 26px;
+    line-height: 1.28;
+    color: var(--black);
+    margin: 4px 0 10px;
+}
+
+.newspaper-lead {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--green-dark);
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--green-border);
+}
+
+.newspaper-story p {
+    font-size: 15px;
+    color: var(--black-soft);
+    margin-bottom: 14px;
+    white-space: pre-line;
+}
+
+.newspaper-note {
+    background: var(--green-soft);
+    border-left: 4px solid var(--orange-accent);
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    color: var(--black);
+}
+
+.newspaper-photo-card {
+    background: var(--page-paper);
+    border: 1.5px solid var(--black-soft);
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.newspaper-photo-card img {
+    width: 100%;
+    height: 310px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 8px;
+    border-bottom: 3px solid var(--green-main);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.newspaper-photo-card figcaption {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* PÁGINAS 3+: UMA PÁGINA POR PESSOA */
+.person-page-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.2fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.person-photo-box {
+    background: var(--green-soft);
+    border: 1.5px solid var(--green-border);
+    border-radius: 16px;
+    padding: 10px;
+}
+
+.person-photo-box img {
+    width: 100%;
+    height: auto;
+    max-height: 440px;
+    object-fit: contain;
+    border-radius: 12px;
+    display: block;
+}
+
+.person-content h3 {
+    font-size: 24px;
+    color: var(--black);
+    margin-bottom: 4px;
+}
+
+.person-subtitle {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green-main);
+    margin-bottom: 14px;
+}
+
+.person-description {
+    font-size: 16px;
+    color: var(--black-soft);
+    white-space: pre-line;
+    margin-bottom: 16px;
+}
+
+.person-extra-box {
+    background: var(--card-surface);
+    border: 1px solid var(--green-border);
+    border-left: 4px solid var(--orange-accent);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 15px;
+    color: var(--black);
+    white-space: pre-line;
+}
+
+.person-extra-box strong {
+    display: block;
+    color: var(--green-dark);
+    margin-bottom: 4px;
+}
+
+/* --- LIGHTBOX AO CLICAR NA FOTO --- */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 14, 12, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 200;
+    backdrop-filter: blur(4px);
+}
+
+.lightbox-polaroid {
+    background: #fcfaf4;
+    padding: 12px 12px 16px;
+    border-radius: 8px;
+    border: 2px solid var(--black);
+    max-width: 520px;
+    width: 100%;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    text-align: center;
+    animation: pageSlide 0.2s ease;
+}
+
+.lightbox-polaroid img {
+    width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    background: #141816;
+    display: block;
+    margin-bottom: 12px;
+    border-radius: 4px;
+}
+
+.lightbox-counter {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green-dark);
+    background: var(--green-soft);
+    border: 1px solid var(--green-border);
+    padding: 4px 12px;
+    border-radius: 14px;
+}
+
+.lightbox-close {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    background: rgba(16, 20, 18, 0.75);
+    color: var(--page-paper);
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.lightbox-close:hover {
+    background: var(--orange-accent);
+    border-color: var(--orange-accent);
+}
+
+.lightbox-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    background: rgba(12, 71, 44, 0.88);
+    color: var(--page-paper);
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    z-index: 210;
+}
+
+.lightbox-nav:hover {
+    background: var(--green-vibrant);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.lightbox-prev {
+    left: 18px;
+}
+
+.lightbox-next {
+    right: 18px;
+}
+
+/* PARTE DE BAIXO */
+.book-footer {
+    background: var(--card-surface);
+    border-top: 2px solid var(--black);
+    padding: 18px 20px;
+}
+
+.book-footer-inner {
+    max-width: 980px;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.page-nav-center {
+    text-align: center;
+}
+
+.page-counter {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 6px;
+}
+
+.page-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid var(--black-soft);
+    background: var(--page-paper);
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.25s, transform 0.25s;
+}
+
+.dot.active {
+    background: var(--green-vibrant);
+    border-color: var(--green-dark);
+    transform: scale(1.25);
+}
+
+.footer-note {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+@media (max-width: 800px) {
+    .newspaper-layout,
+    .person-page-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .book-frame {
+        grid-template-columns: 24px 1fr;
+    }
+
+    .book-page {
+        padding: 20px 16px;
+    }
+
+    .hero {
+        padding-top: 52px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .riddle-input-row {
+        flex-direction: column;
+    }
+
+    .book-footer-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .slider-item {
+        flex: 0 0 116px;
+        height: 116px;
+    }
+
+    .slider-prev {
+        left: -6px;
+    }
+
+    .slider-next {
+        right: -6px;
+    }
+
+    .lightbox-nav {
+        top: auto;
+        bottom: 20px;
+        transform: none;
+    }
+
+    .lightbox-nav:hover {
+        transform: scale(1.08);
+    }
+
+    .lightbox-prev {
+        left: 24%;
+    }
+
+    .lightbox-next {
+        right: 24%;
+    }
+}
+
+.wait-message {
+    font-family: 'Lora', serif;
+    font-size: 22px !important;
+    font-weight: 700;
+    color: var(--green-dark) !important;
+    background: var(--green-soft);
+    border: 1.5px solid var(--green-main);
+    border-radius: 14px;
+    padding: 18px 16px;
+    margin-top: 12px !important;
+    margin-bottom: 0 !important;
+    animation: pageSlide 0.3s ease;
+}

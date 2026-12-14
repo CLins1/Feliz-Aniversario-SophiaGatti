@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem-vinda ao seu presente de aniversário!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Música de fundo -->
+    <audio id="bg-music" loop>
+        <source src="Livre Serei Frei Gilson e Lohane Dias.mp3" type="audio/mpeg">
+        Seu navegador não suporta áudio.
+    </audio>
+
+    <!-- CHARADAS + CONFIRMAÇÃO APÓS A 4ª CHARADA -->
+    <div id="gate-screen" class="intro-overlay">
+        <div class="intro-card">
+            <span id="riddle-step" class="badge">Charada 1 de 4</span>
+
+            <div id="riddle-box">
+                <h1 id="riddle-title">Charada</h1>
+                <p id="riddle-question" class="riddle-question"></p>
+
+                <button type="button" id="btn-toggle-hint" class="hint-btn">
+                    Ver dica
+                </button>
+                <p id="riddle-hint" class="hint-box hidden"></p>
+
+                <div class="riddle-input-row">
+                    <input type="text" id="riddle-input" placeholder="Digite sua resposta..." autocomplete="off">
+                    <button type="button" id="btn-submit-riddle" class="btn-primary">
+                        Enviar
+                    </button>
+                </div>
+                <p id="riddle-feedback" class="riddle-feedback"></p>
+            </div>
+
+            <div id="confirm-last-box" class="hidden">
+                <h2>Tem certeza que deseja entrar?</h2>
+                <p>Você acertou todas as charadas. Aumente o volume antes de abrir o seu presente.</p>
+                <div class="confirm-stack">
+                    <button type="button" id="btn-confirm-yes" class="btn-primary">
+                        Sim, tenho certeza!
+                    </button>
+                    <button type="button" id="btn-confirm-no" class="btn-secondary">
+                        Calma, deixa eu respirar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIVRO (PARTE DE CIMA + SLIDER + PÁGINA ATUAL + PARTE DE BAIXO) -->
+    <div id="book-wrapper" class="book-wrapper hidden">
+
+        <!-- PARTE DE CIMA COM FOTO DELA -->
+        <header class="hero">
+            <button type="button" id="btn-music-toggle" class="music-control" title="Pausar ou tocar música">
+                🔊 Música tocando
+            </button>
+
+            <div class="hero-avatar">
+                <img src="Foto47.jpeg" alt="Foto da aniversariante">
+            </div>
+
+            <h1>Bem-vinda ao seu presente de aniversário!</h1>
+            <p class="subtitle">Uma edição especial feita para celebrar a sua história e reunir quem gosta de você.</p>
+        </header>
+
+        <!-- MIOLO: SLIDER EM CIMA DO JORNAL + UMA PÁGINA POR VEZ -->
+        <main class="book-main">
+
+            <!-- SLIDER DAS 110 FOTOS EM CIMA DO JORNAL -->
+            <section class="top-slider-section" aria-label="Galeria de memórias">
+                <div class="slider-header">
+                    <div>
+                        <span class="badge slider-badge">Galeria de Momentos</span>
+                        <span id="slider-counter" class="slider-counter"></span>
+                    </div>
+                    <div class="slider-actions">
+                        <button type="button" id="btn-slider-random" class="slider-mini-btn" title="Ir para uma foto aleatória">
+                            Aleatória
+                        </button>
+                        <button type="button" id="btn-slider-autoplay" class="slider-mini-btn active" title="Pausar ou ativar passagem automática">
+                            Auto: ON
+                        </button>
+                    </div>
+                </div>
+
+                <div class="slider-shell">
+                    <button type="button" id="btn-slider-prev" class="slider-arrow slider-prev" aria-label="Fotos anteriores">
+                        &#10094;
+                    </button>
+
+                    <div id="slider-track" class="slider-track"></div>
+
+                    <button type="button" id="btn-slider-next" class="slider-arrow slider-next" aria-label="Próximas fotos">
+                        &#10095;
+                    </button>
+                </div>
+            </section>
+
+            <!-- QUADRO DO LIVRO / JORNAL -->
+            <div class="book-frame">
+                <aside class="book-spine" aria-hidden="true">
+                    <span>EDIÇÃO ESPECIAL</span>
+                </aside>
+                <section id="book-page" class="book-page page-anim"></section>
+            </div>
+        </main>
+
+        <!-- PARTE DE BAIXO -->
+        <footer class="book-footer">
+            <div class="book-footer-inner">
+                <button type="button" id="btn-prev-page" class="btn-secondary">
+                    &#10094; Página anterior
+                </button>
+
+                <div class="page-nav-center">
+                    <span id="page-counter" class="page-counter">Página 1 de 19</span>
+                    <div id="page-dots" class="page-dots"></div>
+                </div>
+
+                <button type="button" id="btn-next-page" class="btn-primary">
+                    Próxima página &#10095;
+                </button>
+            </div>
+            <p class="footer-note">Feito com carinho para o seu dia</p>
+        </footer>
+
+    </div>
+
+    <!-- LIGHTBOX AO CLICAR EM UMA FOTO DO SLIDER -->
+    <div id="photo-lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+        <button type="button" id="btn-lightbox-close" class="lightbox-close" aria-label="Fechar">
+            &times;
+        </button>
+
+        <button type="button" id="btn-lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Foto anterior">
+            &#10094;
+        </button>
+
+        <figure class="lightbox-polaroid">
+            <img id="lightbox-img" src="" alt="">
+            <figcaption>
+                <span id="lightbox-counter" class="lightbox-counter">Foto 1 de 110</span>
+            </figcaption>
+        </figure>
+
+        <button type="button" id="btn-lightbox-next" class="lightbox-nav lightbox-next" aria-label="Próxima foto">
+            &#10095;
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
